@@ -1,10 +1,14 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
+use Illuminate\Support\Facades\Route;
 
+// Halaman awal langsung diarahkan ke login
 Route::get('/', function () {
     return redirect()->route('login');
 });
@@ -21,13 +25,10 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // Jika Anggota 2 sudah membuat DashboardController, biarkan baris milik Anggota 2
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('products', ProductController::class)->except(['show']);
-
-    // Biarkan route customers & orders milik Anggota 2 tetap di sini jika sudah ada
+    Route::resource('customers', CustomerController::class);
+    Route::resource('orders', OrderController::class);
 });
