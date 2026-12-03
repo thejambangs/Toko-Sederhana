@@ -54,11 +54,13 @@ Aplikasi web berbasis **Laravel 12** yang dirancang untuk membantu pengelolaan o
    DB_PASSWORD=
    ```
 
-5. **Jalankan *migration* (dan *seeder* jika tersedia):**
-   ```bash
-   php artisan migrate --seed
-   ```
-   (Akun bawaan dari seeder — Email: admin@toko.com | Password: password123)
+5. **Siapkan struktur dan data database (pilih salah satu cara):**
+   * **Melalui *Migration & Seeder*:**
+     ```bash
+     php artisan migrate --seed
+     ```
+     *(Akun bawaan seeder — Email: `admin@toko.com` | Password: `password123`)*
+   * **Melalui Impor File SQL:** Impor file `database/db_toko_sederhana.sql` ke dalam database `db_toko_sederhana` melalui phpMyAdmin untuk menggunakan struktur tabel beserta data uji coba lengkap yang sama persis dengan versi pengembangan.
 
 6. **Jalankan server lokal Laravel:**
    ```bash
