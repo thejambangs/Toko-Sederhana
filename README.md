@@ -7,10 +7,11 @@ Aplikasi web berbasis **Laravel 12** yang dirancang untuk membantu pengelolaan o
 ## Fitur Utama
 
 * **Autentikasi Pengguna:** Fitur Login, Register, dan Logout untuk membatasi akses halaman pengelolaan toko hanya bagi pengguna yang telah terautentikasi.
+* **Dashboard Utama:** Menampilkan ringkasan total kategori, produk, pelanggan, pesanan, serta daftar 5 transaksi pesanan terbaru.
 * **Manajemen Kategori (`categories`):** Tambah, lihat, ubah, dan hapus (CRUD) data kategori produk.
 * **Manajemen Produk (`products`):** Pengelolaan katalog barang beserta harga, jumlah stok, dan relasi ke kategori produk.
 * **Manajemen Pelanggan (`customers`):** Pencatatan data pelanggan meliputi nama, email unik, nomor HP, dan alamat.
-* **Manajemen Pesanan (`orders`):** Pencatatan transaksi pesanan yang terhubung dengan data pelanggan dan produk, dilengkapi validasi input serta perlindungan CSRF pada setiap form.
+* **Manajemen Pesanan (`orders`):** Pencatatan transaksi pesanan yang terhubung dengan data pelanggan dan produk, dilengkapi kalkulasi total harga otomatis, validasi dan pembaruan stok otomatis, serta perlindungan CSRF pada setiap form.
 
 ---
 
@@ -27,7 +28,7 @@ Aplikasi web berbasis **Laravel 12** yang dirancang untuk membantu pengelolaan o
 
 1. **Clone repositori ini:**
    ```bash
-   git clone [https://github.com/thejambangs/Toko-Sederhana.git](https://github.com/thejambangs/Toko-Sederhana.git)
+   git clone https://github.com/thejambangs/Toko-Sederhana.git
    cd Toko-Sederhana
    ```
 
@@ -57,6 +58,7 @@ Aplikasi web berbasis **Laravel 12** yang dirancang untuk membantu pengelolaan o
    ```bash
    php artisan migrate --seed
    ```
+   (Akun bawaan dari seeder — Email: admin@toko.com | Password: password123)
 
 6. **Jalankan server lokal Laravel:**
    ```bash
@@ -70,5 +72,5 @@ Aplikasi web berbasis **Laravel 12** yang dirancang untuk membantu pengelolaan o
 
 | Peran | Nama | NIM | Kelas | Pembagian Tugas |
 | :--- | :--- | :--- | :--- | :--- |
-| **Anggota 1** | [Nama Anggota 1] | [NIM Anggota 1] | [Kelas] | Autentikasi (Login/Register/Logout), CRUD Kategori & Produk, penyusunan draf teknis laporan |
-| **Anggota 2** | [Nama Anggota 2] | [NIM Anggota 2] | [Kelas] | Setup proyek & repositori GitHub, *master layout* Bootstrap & Dashboard, CRUD Pelanggan & Pesanan, finalisasi laporan |
+| **Anggota 1** | Ryan Setiawan | 10124041 | IF-1 | Autentikasi (Login/Register/Logout), CRUD Kategori & Produk, penyusunan draf teknis laporan |
+| **Anggota 2** | Arkan Ramadhan Asyikin | 10124018 | IF-1 | Setup proyek & repositori GitHub, *master layout* Bootstrap & Dashboard, CRUD Pelanggan & Pesanan, finalisasi laporan |
